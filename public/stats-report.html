@@ -3,20 +3,26 @@
 <head>
   <meta charset="utf-8">
   <title>PUM - Statistics</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="PUM POS">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.json">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>.bar { transition: height 0.7s ease-in-out; }</style>
 </head>
-<body class="bg-gray-50 p-6 font-sans">
-  <nav class="mb-8 flex gap-6 border-b pb-2 text-lg font-bold max-w-6xl mx-auto">
-    <a href="index.html" class="text-gray-400">ORDER</a>
-    <a href="admin.html" class="text-gray-400">ORDER LIST</a>
-    <a href="stats.html" class="text-blue-600 border-b-2 border-blue-600">STATS</a>
+<body class="bg-gray-50 p-4 font-sans">
+  <nav class="mb-4 flex gap-6 border-b pb-2 text-lg font-bold max-w-6xl mx-auto">
+    <a href="index.html" class="text-gray-400 hover:text-orange-400 transition">주문받기</a>
+    <a href="admin.html" class="text-gray-400 hover:text-orange-400 transition">주문리스트</a>
+    <a href="stats-report.html" class="text-orange-600 border-b-2 border-orange-600">통계 (관리자용)</a>
   </nav>
 
-  <div class="max-w-6xl mx-auto space-y-8">
+  <div class="max-w-6xl mx-auto space-y-8 mt-4">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div class="bg-blue-600 text-white p-8 rounded-[2rem] shadow-xl">
-        <p class="text-xs font-black uppercase opacity-70 mb-2">Total Revenue</p>
+        <p class="text-xs font-black uppercase opacity-70 mb-2">총 매출</p>
         <h3 class="text-5xl font-black">€<span id="grand-total">0.00</span></h3>
       </div>
       <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-blue-50">
@@ -24,24 +30,25 @@
         <h3 class="text-3xl font-black text-blue-500">€<span id="paypal-total">0.00</span></h3>
       </div>
       <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-green-50">
-        <p class="text-xs font-bold text-gray-400 uppercase mb-2">Cash</p>
+        <p class="text-xs font-bold text-gray-400 uppercase mb-2">현금</p>
         <h3 class="text-3xl font-black text-green-500">€<span id="cash-total">0.00</span></h3>
       </div>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
       <div class="bg-white p-8 rounded-3xl shadow-sm">
-        <h4 class="font-black text-gray-800 mb-6 uppercase">Daily Sales</h4>
+        <h4 class="font-black text-gray-800 mb-6 uppercase">요일별 매출</h4>
         <div id="day-chart" class="flex items-end gap-3 h-48 border-b-2 border-gray-100 pb-2"></div>
       </div>
       <div class="bg-white p-8 rounded-3xl shadow-sm">
-        <h4 class="font-black text-gray-800 mb-6 uppercase">Hourly Peak</h4>
+        <h4 class="font-black text-gray-800 mb-4 uppercase">시간대별 매출</h4>
+        <div id="stats-day-filters" class="flex gap-2 mb-2 overflow-x-auto pb-1"></div>
         <div id="hour-chart" class="flex items-end gap-1.5 h-48 border-b-2 border-gray-100 pb-2"></div>
       </div>
     </div>
 
     <div class="bg-white p-8 rounded-3xl shadow-sm">
-      <h4 class="font-black text-gray-800 mb-6 italic underline decoration-orange-300">Ranking</h4>
+      <h4 class="font-black text-gray-800 mb-6 italic underline decoration-orange-300">인기 순위</h4>
       <div id="menu-stats" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
     </div>
 

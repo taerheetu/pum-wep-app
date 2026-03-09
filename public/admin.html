@@ -3,22 +3,36 @@
 <head>
   <meta charset="utf-8">
   <title>PUM - Order List</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="PUM POS">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.json">
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-100 p-4 font-sans">
-  <nav class="mb-6 flex gap-6 border-b pb-2 text-lg font-bold max-w-6xl mx-auto">
-    <a href="index.html" class="text-gray-400">주문받기</a>
+  <nav class="mb-4 flex gap-6 border-b pb-2 text-lg font-bold max-w-6xl mx-auto">
+    <a href="index.html" class="text-gray-400 hover:text-orange-400 transition">주문받기</a>
     <a href="admin.html" class="text-orange-600 border-b-2 border-orange-600">주문리스트</a>
-    <a href="stats.html" class="text-gray-400">통계</a>
   </nav>
-
+  <audio id="orderAlertSound" src="new_order.wav" preload="auto" class="hidden"></audio>
   <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10">
     <section>
-      <h2 class="text-2xl font-black mb-6 text-orange-600 italic">● 열린 주문</h2>
+      <div class="flex items-center gap-4 mb-6">
+        <h2 class="text-2xl font-black text-orange-600 italic">● 열린 주문</h2>
+        <button id="alert-toggle-btn" onclick="toggleAlerts()" class="bg-gray-200 text-gray-500 px-3 py-1.5 rounded-full text-xs font-bold hover:bg-orange-100 hover:text-orange-600 transition shadow-sm border border-gray-300 flex items-center gap-1">
+          <span>🔕</span> 알림 꺼짐
+        </button>
+      </div>
       <div id="active-list" class="grid grid-cols-1 gap-4"></div>
     </section>
     <section>
-      <h2 class="text-2xl font-black mb-6 text-gray-300 uppercase italic">마감된 주문</h2>
+      <div class="flex justify-between items-end mb-4">
+        <h2 class="text-2xl font-black text-gray-300 uppercase italic">마감된 주문</h2>
+      </div>
+      <div id="past-day-filters" class="flex gap-2 mb-4 overflow-x-auto pb-2"></div>
+      
       <div id="past-list" class="space-y-3 opacity-60"></div>
     </section>
   </div>
