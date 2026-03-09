@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PUM POS - Order</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-4 font-sans">
+  <nav class="mb-4 flex gap-6 border-b pb-2 text-lg font-bold max-w-6xl mx-auto">
+    <a href="index.html" class="text-orange-600 border-b-2 border-orange-600">주문받기</a>
+    <a href="admin.html" class="text-gray-400 hover:text-orange-400 transition">주문리스트</a>
+    <a href="stats.html" class="text-gray-400 hover:text-orange-400 transition">통계</a>
+  </nav>
+
+  <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="lg:col-span-2 bg-white p-5 rounded-3xl shadow-sm">
+      <h2 class="text-xl font-black mb-4 text-gray-800 tracking-tight italic underline decoration-orange-300">MENU</h2>
+      <div id="menu-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+    </div>
+
+    <div class="bg-white p-5 rounded-3xl shadow-xl border-2 border-orange-50 flex flex-col h-fit">
+      <div class="bg-gray-50 p-4 rounded-2xl shadow-inner mb-6">
+        <label class="block mb-2 text-xs font-black text-gray-400 text-center uppercase">Buzzer 번호</label>
+        <div id="buzzer-display" class="text-4xl font-black text-center text-orange-600 mb-4 bg-white py-2 rounded-xl shadow-sm">0</div>
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="pressNum(1)" class="p-3 bg-white border rounded-xl font-bold active:bg-orange-100">1</button>
+          <button onclick="pressNum(2)" class="p-3 bg-white border rounded-xl font-bold active:bg-orange-100">2</button>
+          <button onclick="pressNum(3)" class="p-3 bg-white border rounded-xl font-bold active:bg-orange-100">3</button>
+          <button onclick="pressNum(4)" class="p-3 bg-white border rounded-xl font-bold active:bg-orange-100">4</button>
+          <button onclick="pressNum(5)" class="p-3 bg-white border rounded-xl font-bold active:bg-orange-100">5</button>
+          <button onclick="pressNum(6)" class="p-3 bg-white border rounded-xl font-bold active:bg-orange-100">6</button>
+          <button onclick="pressNum(7)" class="p-3 bg-white border rounded-xl font-bold active:bg-orange-100">7</button>
+          <button onclick="pressNum(8)" class="p-3 bg-white border rounded-xl font-bold active:bg-orange-100">8</button>
+          <button onclick="pressNum(9)" class="p-3 bg-white border rounded-xl font-bold active:bg-orange-100">9</button>
+          <button onclick="pressNum('C')" class="p-3 bg-red-50 text-red-500 border rounded-xl font-black italic text-xs">Clear</button>
+          <button onclick="pressNum(0)" class="p-3 bg-white border rounded-xl font-bold active:bg-orange-100">0</button>
+        </div>
+      </div>
+
+      <h2 class="text-sm font-black mb-3 text-orange-500 italic">목록</h2>
+      <div id="cart-list" class="mb-4 min-h-[100px] border-b space-y-2 overflow-y-auto max-h-[250px]"></div>
+      
+      <div class="text-right text-3xl font-black mb-6">Total: €<span id="total-price">0.00</span></div>
+      
+      <div class="grid grid-cols-2 gap-3 mt-auto">
+        <button onclick="openPaypalModal()" class="bg-[#0070ba] text-white py-4 rounded-2xl font-black shadow-lg hover:brightness-110 active:scale-95 transition">Paypal</button>
+        <button onclick="openCashModal()" class="bg-[#28a745] text-white py-4 rounded-2xl font-black shadow-lg hover:brightness-110 active:scale-95 transition">Cash</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="paypal-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 z-50">
+    <div class="bg-white p-6 rounded-3xl w-full max-w-sm text-center">
+      <h3 class="text-xl font-black mb-4 uppercase">PayPal Payment</h3>
+      <div class="bg-gray-100 p-4 rounded-2xl mb-6">
+        <p class="text-sm text-gray-500 mb-2">Scan QR to Pay</p>
+        <img src="your_qr_code_here.png" alt="QR Code" class="mx-auto border-4 border-white shadow-sm rounded-xl max-w-[200px]">
+      </div>
+      <div class="flex gap-2">
+          <button onclick="closePaypalModal()" class="flex-1 py-4 bg-gray-100 rounded-xl font-bold text-gray-500">Back</button>
+          <button onclick="submitOrder('Paypal')" class="flex-1 py-4 bg-blue-600 text-white rounded-xl font-black shadow-lg">입금확인 완료</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cash-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 z-50">
+    <div class="bg-white p-8 rounded-3xl w-full max-w-sm shadow-2xl">
+      <h3 class="text-2xl font-black mb-4">Cash Payment</h3>
+      <div class="flex justify-between mb-4 text-gray-500 font-bold border-b pb-2">
+        <span>To Pay:</span>
+        <span class="text-black italic">€<span id="modal-total">0.00</span></span>
+      </div>
+      
+      <div class="bg-gray-50 p-4 rounded-2xl mb-4 flex justify-between items-center border border-gray-100">
+          <span class="text-xs font-black text-gray-400 uppercase">받은 돈</span>
+          <span class="text-4xl font-black text-green-600 italic">€<span id="cash-input-display">0.00</span></span>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 mb-6">
+          <button onclick="addCash(1)" class="p-3 bg-white border-2 rounded-xl font-bold hover:border-green-400 transition">€1</button>
+          <button onclick="addCash(2)" class="p-3 bg-white border-2 rounded-xl font-bold hover:border-green-400 transition">€2</button>
+          <button onclick="addCash(5)" class="p-3 bg-white border-2 rounded-xl font-bold hover:border-green-400 transition">€5</button>
+          <button onclick="addCash(10)" class="p-3 bg-blue-50 border-2 border-blue-100 rounded-xl font-black text-blue-600">€10</button>
+          <button onclick="addCash(20)" class="p-3 bg-blue-50 border-2 border-blue-100 rounded-xl font-black text-blue-600">€20</button>
+          <button onclick="addCash(50)" class="p-3 bg-orange-50 border-2 border-orange-100 rounded-xl font-black text-orange-600">€50</button>
+          <button onclick="clearCash()" class="col-span-3 py-2 text-xs font-bold text-red-400 uppercase tracking-widest">초기화</button>
+      </div>
+
+      <div class="flex justify-between items-center mb-8 p-4 bg-orange-50 rounded-2xl border border-orange-100">
+        <span class="font-bold text-orange-800 uppercase text-xs">잔돈</span>
+        <span class="text-3xl font-black text-red-600 italic">€<span id="change-amount">0.00</span></span>
+      </div>
+
+      <div class="flex gap-3">
+        <button onclick="closeCashModal()" class="flex-1 py-4 bg-gray-100 rounded-xl font-bold text-gray-400">취소</button>
+        <button onclick="submitOrder('Cash')" class="flex-1 py-4 bg-green-600 text-white rounded-xl font-black text-lg shadow-lg">주문완료</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
